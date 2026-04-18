@@ -1,4 +1,4 @@
-/* global LOCATIONS from locations.js */
+/* global LOCATIONS */
 'use strict';
 
 // ─── Constants ───────────────────────────────────────────────────────────────

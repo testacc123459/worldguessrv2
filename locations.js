@@ -1,4 +1,4 @@
-// 50+ world locations with Wikimedia Commons image URLs
+// 54 world locations with Wikimedia Commons image URLs
 const LOCATIONS = [
   { name: "Eiffel Tower, Paris", lat: 48.8584, lng: 2.2945, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/800px-Tour_Eiffel_Wikimedia_Commons.jpg" },
   { name: "Colosseum, Rome", lat: 41.8902, lng: 12.4922, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/800px-Colosseo_2020.jpg" },
