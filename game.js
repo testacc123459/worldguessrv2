@@ -36,7 +36,7 @@ const hudRound        = document.getElementById('hud-round');
 const hudScore        = document.getElementById('hud-score');
 const roundDots       = document.querySelectorAll('.round-dot');
 
-const locationPhoto   = document.getElementById('location-photo');
+const streetviewFrame  = document.getElementById('streetview-frame');
 const photoLoading    = document.getElementById('photo-loading');
 const mapHint         = document.getElementById('map-hint');
 const guessStatus     = document.getElementById('guess-status');
@@ -120,24 +120,18 @@ function startRound() {
   guessStatus.textContent = 'Click the map to place your guess';
   mapHint.classList.remove('hidden');
 
-  // Load photo
+  // Load Street View embed
   currentLocation = pickLocation();
   photoLoading.style.display = 'flex';
-  locationPhoto.style.opacity = '0';
-  locationPhoto.src = '';
+  streetviewFrame.style.opacity = '0';
+  streetviewFrame.src = '';
 
-  const img = new Image();
-  img.onload = () => {
-    locationPhoto.src = currentLocation.image;
-    locationPhoto.style.opacity = '1';
+  const embedUrl = `https://www.google.com/maps/embed/v1/streetview?location=${currentLocation.lat},${currentLocation.lng}&key=AIzaSyA_t5gb2Mn37dZjhsaJ4F-OPp1PWDxqZyI&fov=100&language=en`;
+  streetviewFrame.onload = () => {
+    streetviewFrame.style.opacity = '1';
     photoLoading.style.display = 'none';
   };
-  img.onerror = () => {
-    // Fallback: show a placeholder text
-    photoLoading.querySelector('p').textContent = '⚠ Image unavailable — still guess!';
-    photoLoading.style.display = 'flex';
-  };
-  img.src = currentLocation.image;
+  streetviewFrame.src = embedUrl;
 }
 
 function updateDots() {
