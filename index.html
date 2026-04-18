@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorldGuessr v2</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════ SPLASH SCREEN ══════════════════ -->
+  <div id="splash-screen" class="screen active">
+    <div class="splash-globe">🌍</div>
+    <h1>WorldGuessr</h1>
+    <p>How well do you know our planet?<br>
+       Look at a photo, then pin your guess on the world map!</p>
+    <button id="start-btn" class="btn-primary">Play Now →</button>
+  </div>
+
+  <!-- ══════════════════ GAME SCREEN ══════════════════ -->
+  <div id="game-screen" class="screen">
+
+    <!-- HUD -->
+    <div id="hud">
+      <span class="hud-title">🌍 WorldGuessr</span>
+
+      <div class="hud-info">
+        <div class="hud-badge">
+          <span class="label">Round</span>
+          <span class="value" id="hud-round">1 / 5</span>
+        </div>
+
+        <div class="round-dots" aria-label="Round progress">
+          <div class="round-dot" data-round="1"></div>
+          <div class="round-dot" data-round="2"></div>
+          <div class="round-dot" data-round="3"></div>
+          <div class="round-dot" data-round="4"></div>
+          <div class="round-dot" data-round="5"></div>
+        </div>
+
+        <div class="hud-badge">
+          <span class="label">Score</span>
+          <span class="value" id="hud-score">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Split layout -->
+    <div id="game-body">
+
+      <!-- Left: Photo -->
+      <div id="photo-panel">
+        <img id="location-photo" alt="Mystery location" draggable="false" />
+        <div id="photo-loading">
+          <div class="spinner"></div>
+          <p>Loading location…</p>
+        </div>
+      </div>
+
+      <!-- Right: Map -->
+      <div id="map-panel">
+        <div id="map-container">
+          <div id="map"></div>
+          <div id="map-hint">Click anywhere to place your guess</div>
+        </div>
+
+        <div id="map-controls">
+          <span id="guess-status">Click the map to place your guess</span>
+          <button id="submit-btn" disabled>Submit Guess</button>
+        </div>
+
+        <!-- Result overlay (shown over the map after submitting) -->
+        <div id="result-overlay">
+          <div class="result-row">
+            <span class="result-location-name" id="result-name"></span>
+          </div>
+          <div class="result-row">
+            <div class="result-stats">
+              <div class="stat-box">
+                <span class="s-label">Distance</span>
+                <span class="s-value" id="result-dist"></span>
+              </div>
+              <div class="stat-box score">
+                <span class="s-label">Score</span>
+                <span class="s-value" id="result-score"></span>
+              </div>
+            </div>
+            <button id="next-btn">Next Round →</button>
+          </div>
+        </div>
+
+      </div><!-- /map-panel -->
+    </div><!-- /game-body -->
+  </div><!-- /game-screen -->
+
+  <!-- ══════════════════ SUMMARY SCREEN ══════════════════ -->
+  <div id="summary-screen" class="screen">
+    <div class="summary-card">
+      <h2>🏆 Game Over!</h2>
+
+      <div class="total-score-display">
+        <div class="ts-label">Total Score</div>
+        <div class="ts-value" id="summary-total">0</div>
+        <div class="ts-max">out of 25,000</div>
+      </div>
+
+      <div class="score-bar-wrap">
+        <div class="score-bar" id="summary-bar" style="width:0%"></div>
+      </div>
+
+      <div class="rounds-breakdown" id="summary-rounds">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="summary-actions">
+        <button id="play-again-btn" class="btn-primary">Play Again 🌍</button>
+      </div>
+    </div>
+  </div><!-- /summary-screen -->
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN2GqvU=" crossorigin=""></script>
+
+  <!-- Locations dataset -->
+  <script src="locations.js"></script>
+
+  <!-- Game logic -->
+  <script src="game.js"></script>
+
+</body>
+</html>
